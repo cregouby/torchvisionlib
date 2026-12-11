@@ -136,10 +136,6 @@ if (WIN32)
   set_target_properties(TorchVision PROPERTIES IMPORTED_IMPLIB ${TorchVision_DESTDIR}/lib/torchvision.lib)
 endif()
 
-set(TORCHVISION_SRC src/torchvisionlib.cpp src/ops.cpp src/exports.cpp src/torchvisionlib_types.cpp
-    ops/box_iou_rotated/box_iou_rotated.cpp
-    ops/box_iou_rotated/cpu/box_iou_rotated_kernel.cpp)
-
 # Multi-scale deformable attention op. Host/registration code always builds;
 # the CUDA kernel is added only when CUDA is enabled.
 list(APPEND TORCHVISION_SRC
@@ -151,12 +147,6 @@ if (DEFINED ENV{CUDA} AND NOT '$ENV{CUDA}' STREQUAL '')
   list(APPEND TORCHVISION_SRC ops/ms_deform_attn/cuda/ms_deform_attn_kernel.cu)
 endif()
 
-# RoI align pooling for rotated proposals (mmcv roi_align_rotated, CPU only).
-list(APPEND TORCHVISION_SRC
-    ops/roi_align_rotated/roi_align_rotated.cpp
-    ops/roi_align_rotated/cpu/roi_align_rotated_kernel.cpp
-    ops/roi_align_rotated/autograd/roi_align_rotated_kernel.cpp
-)
 # Multi-scale deformable attention op. Host/registration code always builds;
 # the CUDA kernel is added only when CUDA is enabled.
 list(APPEND TORCHVISION_SRC
