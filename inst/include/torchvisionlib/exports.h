@@ -125,7 +125,7 @@ inline void* vision_encode_png (void* data, int64_t compression_level) {
 inline void delete_tensor_pair (void* x) {
    _delete_tensor_pair(x);
   host_exception_handler();
-
+  
 }
 inline void* tensor_pair_get_first (void* x) {
   auto ret =  _tensor_pair_get_first(x);
