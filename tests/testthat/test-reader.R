@@ -57,4 +57,5 @@ test_that("vision_encode_png / vision_read_png round-trip", {
   decoded <- vision_read_png(tmpfile)
   expect_tensor_shape(decoded, c(3L, 8L, 8L))
   expect_tensor_dtype(decoded, torch::torch_float())
+  expect_equal_to_tensor(decoded, original / 255)
 })
