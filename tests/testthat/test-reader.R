@@ -51,7 +51,7 @@ test_that("vision_encode_png / vision_read_png round-trip", {
   original <- torch::torch_randint(0L, 256L, c(3L, 8L, 8L),
                                    dtype = torch::torch_uint8())
   encoded <- vision_encode_png(original, 6L)
-  raw_bytes <- as.raw(as.integer(encoded$cpu()$numpy()))
+  raw_bytes <- as.raw(as.integer(encoded$cpu()))
   tmpfile <- tempfile(fileext = ".png")
   writeBin(raw_bytes, tmpfile)
   decoded <- vision_read_png(tmpfile)

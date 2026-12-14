@@ -7,16 +7,12 @@
 #include <torchvisionlib/torchvisionlib.h>
 #include <torchvisionlib/torchvisionlib_types.h>
 #include "ops/ms_deform_attn/ms_deform_attn.h"
+#include "ops/roi_align_rotated/roi_align_rotated.h"
 
 namespace {
 static auto& nms_op() {
   static auto op = torch::Dispatcher::singleton()
     .findSchemaOrThrow("torchvision::nms", "");
-  return op;
-}
-static auto& roi_align_rotated_op() {
-  static auto op = torch::Dispatcher::singleton()
-    .findSchemaOrThrow("torchvision::roi_align_rotated", "");
   return op;
 }
 static auto& box_iou_rotated_op() {
@@ -86,11 +82,17 @@ torch::Tensor vision_ops_roi_align_rotated(
     std::int64_t sampling_ratio,
     bool aligned,
     bool clockwise) {
-  return roi_align_rotated_op()
-    .typed<torch::Tensor(torch::Tensor, torch::Tensor, double, c10::SymInt, c10::SymInt, int64_t, bool, bool)>()
-    .call(input, rois, spatial_scale, pooled_height, pooled_width, sampling_ratio, aligned, clockwise);
+  return vision::ops::roi_align_rotated(
+    input,
+    rois,
+    pooled_height,
+    pooled_width,
+    spatial_scale,
+    sampling_ratio,
+    aligned,
+    clockwise
+  );
 }
-
 // [[torch::export]]
 torch::Tensor vision_ops_box_iou_rotated(torch::Tensor boxes1, torch::Tensor boxes2) {
   return box_iou_rotated_op()

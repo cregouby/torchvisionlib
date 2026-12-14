@@ -107,8 +107,10 @@ else()
 endif()
 
 message(STATUS "CMAKE_ARGS: ${TORCHVISION_CMAKE_ARGS}")
+set(TORCHVISION_REPO "https://github.com/pytorch/vision" CACHE STRING "TorchVision git repository URL or local path")
+
 ExternalProject_Add(TorchVision-project
-  GIT_REPOSITORY https://github.com/pytorch/vision
+  GIT_REPOSITORY "${TORCHVISION_REPO}"
   GIT_TAG v0.29.2
   DEPENDS ${TORCHVISION_DEPENDS}
   CMAKE_CACHE_ARGS ${TORCHVISION_CMAKE_ARGS}
@@ -147,16 +149,19 @@ if (DEFINED ENV{CUDA} AND NOT '$ENV{CUDA}' STREQUAL '')
   list(APPEND TORCHVISION_SRC ops/ms_deform_attn/cuda/ms_deform_attn_kernel.cu)
 endif()
 
-# Multi-scale deformable attention op. Host/registration code always builds;
-# the CUDA kernel is added only when CUDA is enabled.
 list(APPEND TORCHVISION_SRC
-    ops/ms_deform_attn/ms_deform_attn.cpp
-    ops/ms_deform_attn/cpu/ms_deform_attn_kernel.cpp
-    ops/ms_deform_attn/autograd/ms_deform_attn_kernel.cpp
+    ops/roi_align_rotated/roi_align_rotated.cpp
+    ops/roi_align_rotated/cpu/roi_align_rotated_kernel.cpp
+    ops/roi_align_rotated/autograd/roi_align_rotated_kernel.cpp
 )
-if (DEFINED ENV{CUDA} AND NOT '$ENV{CUDA}' STREQUAL '')
-  list(APPEND TORCHVISION_SRC ops/ms_deform_attn/cuda/ms_deform_attn_kernel.cu)
-endif()
+
+# C wrapper layer: torchexport-generated extern "C" symbols and R-facing ops.
+list(APPEND TORCHVISION_SRC
+    src/ops.cpp
+    src/torchvisionlib_types.cpp
+    src/torchvisionlib.cpp
+    src/exports.cpp
+)
 
 add_library(torchvisionlib SHARED ${TORCHVISION_SRC})
 add_library(torchvisionlib::library ALIAS torchvisionlib)

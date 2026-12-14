@@ -27,7 +27,7 @@ expect_tensor_dtype <- function(object, expected_dtype) {
 }
 
 expect_tensor <- function(object) {
-  expect_true(is_torch_tensor(object))
+  expect_true(inherits(object, "torch_tensor"))
   expect_no_error(torch::as_array(object))
 }
 
