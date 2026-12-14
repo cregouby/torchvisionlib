@@ -1,4 +1,6 @@
-# torchvisionlib (development version)
+# torchvisionlib 0.9.0
+
+- Updates to support LibTorch v2.15 (LibTorchVision 0.29.2) (#38)
 
 - Added `ops_roi_align()` and `nn_roi_align()` for Region of Interest align
   pooling, as described in Mask R-CNN.
@@ -15,8 +17,6 @@
 - Added `vision_encode_jpeg()` and `vision_encode_png()` to encode uint8 CHW
   tensors as JPEG or PNG byte tensors. Both are CPU-only.
 
-- Bumped vendored pytorch/vision from v0.23.0 to v0.29.2.
-
 - Added `ops_roi_align_rotated()`, a CPU implementation of RoI align pooling
   for rotated proposals (matching the mmcv `roi_align_rotated` operator). (@DerrickUnleashed, #36)
 
@@ -24,14 +24,9 @@
   attention (used by Deformable-DETR and LW-DETR). Vendored from Deformable-DETR
   (Apache-2.0). (#25)
 
-- Added `ops_box_iou_rotated()`, a CPU implementation of intersection-over-union
-  between rotated boxes, supporting the `cxcywhr`, `xywhr` and `xyxyxyxy`
-  formats. Adapted from Detectron2 (Apache-2.0). (#31)
-
 # torchvisionlib 0.8.0
 
 - Updates to support LibTorch v2.8
-
 
 # torchvisionlib 0.5.0
 

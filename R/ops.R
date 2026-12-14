@@ -114,6 +114,16 @@ ops_deform_conv2d <- function(input,
   out_channels <- weight$shape[1]
   use_mask <- !is.null(mask)
 
+  if (input$ndim != 4L) {
+    runtime_error(glue::glue("`input` must be a 4D tensor, got {input$ndim}"))
+  }
+  if (weight$ndim != 4L) {
+    runtime_error(glue::glue("`weight` must be a 4D tensor, got {weight$ndim}"))
+  }
+  if (offset$ndim != 4L) {
+    runtime_error(glue::glue("`offset` must be a 4D tensor, got {offset$ndim}"))
+  }
+
   if (is.null(mask)) {
     mask <- torch::torch_zeros(input$shape[1], 0, device=input$device, dtype=input$dtype)
   }

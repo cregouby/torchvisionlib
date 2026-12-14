@@ -33,11 +33,11 @@ test_that("deform_conv", {
   offset <- torch_rand(4, 2 * kh * kw, 8, 8)
   mask <- torch_rand(4, kh * kw, 8, 8)
   out <- ops_deform_conv2d(input, offset, weight, mask = mask)
-  expect_equal(out$shape, c(4,5,8,8))
+  expect_tensor_shape(out, c(4,5,8,8))
 
   expect_error(
     ops_deform_conv2d(torch_rand(10), offset, weight, mask = mask),
-    regexp = "Expected input_c.ndimension()"
+    regexp = "must be a 4D tensor, got"
   )
   expect_error(
     ops_deform_conv2d(input, torch_rand(5, 4, kh, kw), weight, mask = mask),
