@@ -22,12 +22,12 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - {runner: macOS-14,             r_version: release, os: macOS, torch_url: 'https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-x86_64-v2.8.0.zip', cmake_args: '-DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_IGNORE_PATH=/opt/homebrew -DCMAKE_PREFIX_PATH=/usr/local'}
+          - {runner: macOS-14,             r_version: release, os: macOS, torch_url: 'https://github.com/mlverse/libtorch-mac-m1/releases/download/LibTorch-for-R/libtorch-x86_64-v2.15.0.zip', cmake_args: '-DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_IGNORE_PATH=/opt/homebrew -DCMAKE_PREFIX_PATH=/usr/local'}
           - {runner: [self-hosted, m1],    r_version: '',      os: macOS}
           - {runner: windows-2022,         r_version: release, os: windows}
           - {runner: ubuntu-latest,        r_version: release, os: ubuntu}
-          - {runner: ubuntu-latest,        r_version: release, os: ubuntu, cuda: 12.8, cuda_patch: 0}
-          - {runner: windows-2022,         r_version: release, os: windows, cuda: 12.8, cuda_patch: 0}
+          - {runner: ubuntu-latest,        r_version: release, os: ubuntu, cuda: 13.2, cuda_patch: 0}
+          - {runner: windows-2022,         r_version: release, os: windows, cuda: 13.2, cuda_patch: 0}
 
         include:
           - config: {os: ubuntu}
@@ -65,7 +65,7 @@ jobs:
           cmake-version: '3.31'
 
       - if: ${{matrix.config.cuda != ''}}
-        uses: Jimver/cuda-toolkit@v0.2.35
+        uses: Jimver/cuda-toolkit@v0.2.36
         id: cuda-toolkit
         with:
           cuda: '${{matrix.config.cuda}}.${{matrix.config.cuda_patch}}'
@@ -126,7 +126,7 @@ jobs:
         config:
           - {os: mac,     runner: macOS-15,   r: 'release', arch: 'x86_64', artifact: '+cpu+x86_64-Darwin.zip'}
           - {os: m1mac,   runner: ['self-hosted', 'm1'], artifact: '+cpu+arm64-Darwin.zip'}
-          - {os: windows, runner: windows-latest, r: 'release', rtools: '42', artifact: '+cpu-win64.zip'}
+          - {os: windows, runner: windows-latest, r: 'release', rtools: '45', artifact: '+cpu-win64.zip'}
           - {os: ubuntu,  runner: ubuntu-latest,   r: 'release', artifact: '+cpu-Linux.zip'}
 
     env:

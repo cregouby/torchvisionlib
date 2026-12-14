@@ -21,7 +21,7 @@ Imports:
     glue,
     Rcpp,
     rlang,
-    torch (>= 0.17.0),
+    torch (>= 0.18.0),
     withr
 Suggests: 
     testthat (>= 3.0.0)
